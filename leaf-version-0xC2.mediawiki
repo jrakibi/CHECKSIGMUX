@@ -1,7 +1,7 @@
 <pre>
   BIP: ?
   Layer: Consensus (soft fork)
-  Title: CHECKSIG Multiplexer - Multi-Scheme Scripts
+  Title: CHECKSIG Multiplexer - Multiple signature schemes via a public key flag byte
   Authors: conduition <conduition@proton.me>
            Ethan Heilman <ethan.r.heilman@gmail.com>
            Mikhail Kudinov <m.kudinov@tue.nl>
@@ -22,7 +22,7 @@ This BIP defines Tapscript CHECKSIG Multiplexer (CHECKSIGMUX) with leaf version 
 
 ==Motivation==
 
-Bitcoin's digital signatures currently rely on the computational hardness of the elliptic curve discrete logarithm problem (ECDLP) in the group of points on the secp256k1 elliptic curve. Threats to the soundness of this assumption would necessitate adding new signature schemes, but today this is a very hard problem.
+Bitcoin's digital signatures currently rely on the computational hardness of the elliptic curve discrete logarithm problem (ECDLP) in the group of points on the secp256k1 elliptic curve. Threats to the hardness of this assumption would necessitate adding new signature schemes, but today this is a very hard problem.
 
 Bitcoin signature verification is currently bound to digital signature schemes that depend on ECDLP remaining a hard problem. For example, Taproot ([https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki BIP341]) key-path spends and script-path spends using leaf version 0xc0 rules ([https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki BIP 342]), verify all signatures using the Schnorr signature verification algorithm ([https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki BIP 340]). Legacy and SegWit v0 Bitcoin signature verifications are bound to ECDSA on secp256k1. This coupling has meant that introducing new digital signature schemes to Bitcoin has required a combination of new output types, new SegWit versions, and/or ad-hoc opcode redefinition. A more flexible architecture that decouples verification from any single scheme would make it easier to adopt new primitives in the future — whether for post-quantum security, efficiency, or other desirable properties — without proliferating special‑purpose script versions.
 
