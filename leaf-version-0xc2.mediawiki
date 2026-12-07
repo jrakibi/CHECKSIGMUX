@@ -263,6 +263,11 @@ Reserved scheme bytes are strictly for future use and have provisional semantics
 
 Wallets MUST only generate public keys with defined scheme flags, and users MUST verify that their wallets do so. Selecting the correct scheme flag for a keypair is straightforward and easy to validate by inspecting scripts visually.
 
+===Why require an explicit sighash byte?===
+
+Unlike BIP 342, CHECKSIGMUX supports signature schemes with variable-length signatures.
+The sighash byte is therefore mandatory. There is no longer a need for <code>SIGHASH_DEFAULT</code>; signers can use <code>SIGHASH_ALL</code> instead.
+
 ===Why change ''key_version'' in the signature message?===
 
 The purpose of the ''key_version'' byte in BIP342's message extension is to prevent replay attacks where signatures could be transferred between compatible signature schemes, by ensuring the message for each signature scheme is always distinct. BIP342 did not make direct use of this flag - it is a hardcoded constant in BIP342 - but the BIP anticipated the utility of domain separation if a new signature scheme were to be defined. CHECKSIGMUX makes use of it for the same original purpose.
